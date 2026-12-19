@@ -39,7 +39,7 @@ button{background:#168044;color:white;border:0;font-weight:bold}
   <h2>म्हारो केशरपुरा</h2>
   <p>अपने गांव की जानकारी, अपने गांव के लोगों के लिए</p>
 
-  <button>रोजगार जानकारी</button>
+  <button onclick="openEmployment()">रोजगार जानकारी</button>
   <button>खरीद-बिक्री</button>
   <button>गांव की सूचना</button>
 </div>
@@ -102,7 +102,18 @@ document.getElementById('homePage').style.display='block';
  }catch(error){
   document.getElementById('message').innerText='OTP गलत है या सत्यापन नहीं हुआ।';
  }
+}function openEmployment(){
+  document.getElementById('homePage').style.display='none';
+  document.getElementById('employmentPage').style.display='block';
 }
 </script>
-</body>
+ <div id="employmentPage" class="card" style="display:none;">
+  <h2>रोजगार जानकारी</h2>
+  <input id="jobName" placeholder="अपना नाम">
+  <input id="jobMobile" placeholder="मोबाइल नंबर">
+  <input id="jobWork" placeholder="कौन सा काम चाहिए?">
+  <button>जानकारी जमा करें</button>
+  <button onclick="document.getElementById('employmentPage').style.display='none';document.getElementById('homePage').style.display='block';">वापस जाएँ</button>
+ </div>
+   </body>
 </html>
