@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -104,16 +103,12 @@ document.getElementById('homePage').style.display='block';
  }
 }function openEmployment(){
   document.getElementById('homePage').style.display='none';
- 
   document.getElementById('employmentPage').style.display='block';
 async function saveEmployment(){
   let name = document.getElementById('jobName').value;
   let mobile = document.getElementById('jobMobile').value;
   let work = document.getElementById('jobWork').value;
-if(!name || !mobile || !work){
-  alert('कृपया पूरी जानकारी भरें');
-  return;
-}
+
   if(!name || !mobile || !work){
     alert('कृपया पूरी जानकारी भरें');
     return;
@@ -136,7 +131,7 @@ if(!name || !mobile || !work){
   let mobile = document.getElementById('jobMobile').value;
   let work = document.getElementById('jobWork').value;
 
-  (!name || !mobile || !work){
+  if(!name || !mobile || !work){
     alert('कृपया पूरी जानकारी भरें');
     return;
   }
