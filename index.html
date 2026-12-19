@@ -133,7 +133,7 @@ async function saveEmployment(){
   let mobile = document.getElementById('jobMobile').value;
   let work = document.getElementById('jobWork').value;
 
-  if(!name || !mobile || !work){
+  (!name || !mobile || !work){
     alert('कृपया पूरी जानकारी भरें');
     return;
   }
