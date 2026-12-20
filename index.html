@@ -46,66 +46,93 @@ button{background:#168044;color:white;border:0;font-weight:bold}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+
 const firebaseConfig = {
-apiKey: "AIzaSyAZFV2UAyAjtZWoVb-J7DQNmGPekJY5viI",
-authDomain: "mharo-kesharpura.firebaseapp.com",
-projectId: "mharo-kesharpura",
-storageBucket: "mharo-kesharpura.firebasestorage.app",
-messagingSenderId: "338340905628",
-appId: "1:338340905628:web:bfad021feca1435e04e359"
+  apiKey: "AIzaSyAZFV2UAyAjtZWoVb-J7DQNmGPekJY5viI",
+  authDomain: "mharo-kesharpura.firebaseapp.com",
+  projectId: "mharo-kesharpura",
+  storageBucket: "mharo-kesharpura.firebasestorage.app",
+  messagingSenderId: "338340905628",
+  appId: "1:338340905628:web:bfad021feca1435e04e359"
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth = firebase.auth();
-let confirmationResult;
 const db = firebase.firestore();
-window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-'recaptcha-container',
-{size:'normal'}
-);
 
-recaptchaVerifier.render();
+let confirmationResult = null;
+let recaptchaVerifier = null;
 
-async function sendOTP(){
- const name=document.getElementById('name').value.trim();
- const phone=document.getElementById('phone').value.trim();
+async function sendOTP() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const message = document.getElementById('message');
 
- if(!name || !/^[0-9]{10}$/.test(phone)){
-  document.getElementById('message').innerText='सही नाम और 10 अंकों का मोबाइल नंबर लिखें।';
-  return;
- }
+  if (!name || !/^[0-9]{10}$/.test(phone)) {
+    message.innerText = 'सही नाम और 10 अंकों का मोबाइल नंबर लिखें।';
+    return;
+  }
 
- try{
-  document.getElementById('message').innerText='OTP भेजा जा रहा है...';
-  confirmationResult=await auth.signInWithPhoneNumber('+91'+phone,recaptchaVerifier);
-  document.getElementById('otpSection').style.display='block';
-  document.getElementById('message').innerText='OTP भेज दिया गया है।';
- }catch(error){
-  document.getElementById('message').innerText='समस्या: '+error.message;
-  recaptchaVerifier.clear();
-  window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'normal'});
-  recaptchaVerifier.render();
- }
+  try {
+    message.innerText = 'OTP भेजा जा रहा है...';
+
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+        'recaptcha-container',
+        { size: 'normal' }
+      );
+      await recaptchaVerifier.render();
+    }
+
+    confirmationResult = await auth.signInWithPhoneNumber(
+      '+91' + phone,
+      recaptchaVerifier
+    );
+
+    document.getElementById('otpSection').style.display = 'block';
+    message.innerText = 'OTP भेज दिया गया है।';
+
+  } catch (error) {
+    message.innerText = 'समस्या: ' + error.message;
+    if (recaptchaVerifier) {
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+  }
 }
 
-async function verifyOTP(){
- const otp=document.getElementById('otp').value.trim();
- const name=document.getElementById('name').value.trim();document.getElementById('loginCard').style.display='none';
-document.getElementById('homePage').style.display='block';
- if(!otp){document.getElementById('message').innerText='OTP लिखें।';return;}
+async function verifyOTP() {
+  const otp = document.getElementById('otp').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const message = document.getElementById('message');
 
- try{
-  const result=await confirmationResult.confirm(otp);
-  await result.user.updateProfile({displayName:name});
-  document.getElementById('message').innerText='आपकी ID सफलतापूर्वक बन गई है। स्वागत है '+name+'!';
- }catch(error){
-  document.getElementById('message').innerText='OTP गलत है या सत्यापन नहीं हुआ।';
- }
+  if (!otp || !confirmationResult) {
+    message.innerText = 'पहले OTP मंगवाएँ और OTP लिखें।';
+    return;
+  }
+
+  try {
+    const result = await confirmationResult.confirm(otp);
+
+    await result.user.updateProfile({
+      displayName: name
+    });
+
+    message.innerText = 'सफलतापूर्वक लॉगिन हो गया!';
+
+    document.getElementById('loginCard').style.display = 'none';
+    document.getElementById('homePage').style.display = 'block';
+
+  } catch (error) {
+    message.innerText = 'समस्या: ' + error.message;
+  }
+}
 
 function openEmployment() {
   document.getElementById('homePage').style.display = 'none';
   document.getElementById('employmentPage').style.display = 'block';
-} 
+}
 
 async function saveEmployment() {
   const name = document.getElementById('jobName').value.trim();
@@ -126,8 +153,12 @@ async function saveEmployment() {
     });
 
     alert('रोजगार की जानकारी सेव हो गई!');
+
   } catch (error) {
     alert('समस्या: ' + error.message);
+  }
+}
+  
   
   
 }
