@@ -157,14 +157,7 @@ async function saveEmployment() {
 
 alert('रोजगार की जानकारी सेव हो गई!'); 
 
-    await db.collection('employment').add({
-      name: name,
-      mobile: mobile,
-      work: work,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    alert('रोजगार की जानकारी सेव हो गई!');
+    
 
   } catch (error) {
     alert('समस्या: ' + error.message);
