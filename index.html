@@ -136,8 +136,8 @@ function openEmployment() {
 }
 
 async function saveEmployment() {
- alert('बटन चल रहा है');
- alert('नाम: ' + document.getElementById('jobName').value);
+  alert('बटन चल रहा है');
+
   const name = document.getElementById('jobName').value.trim();
   const mobile = document.getElementById('jobMobile').value.trim();
   const work = document.getElementById('jobWork').value.trim();
@@ -145,20 +145,19 @@ async function saveEmployment() {
   if (!name || !mobile || !work) {
     alert('कृपया पूरी जानकारी भरें');
     return;
-  }alert('जानकारी मिल गई, अब सेव करेंगे');
+  }
+
+  alert('जानकारी मिल गई, अब सेव करेंगे');
 
   try {
-   await db.collection('employment').add({
-  name: name,
-  mobile: mobile,
-  work: work,
-  createdAt: firebase.firestore.FieldValue.serverTimestamp()
-});
+    await db.collection('employment').add({
+      name: name,
+      mobile: mobile,
+      work: work,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
 
-alert('रोजगार की जानकारी सेव हो गई!'); 
-
-    
-
+    alert('रोजगार की जानकारी सेव हो गई!');
   } catch (error) {
     alert('समस्या: ' + error.message);
   }
