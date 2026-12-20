@@ -151,7 +151,8 @@ async function saveEmployment() {
 
   try {
 alert('Firebase सेव शुरू');
-alert('UID: ' + (auth.currentUser ? auth.currentUser.uid : 'LOGIN NAHI HAI'));
+alert('Firestore शुरू: ' + (typeof db));
+    alert('UID: ' + (auth.currentUser ? auth.currentUser.uid : 'LOGIN NAHI HAI'));
     await db.collection('employment').add({
       name: name,
       mobile: mobile,
