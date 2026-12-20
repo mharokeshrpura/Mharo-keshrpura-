@@ -150,6 +150,7 @@ async function saveEmployment() {
   alert('जानकारी मिल गई, अब सेव करेंगे');
 
   try {
+alert('Firebase सेव शुरू');
     await db.collection('employment').add({
       name: name,
       mobile: mobile,
