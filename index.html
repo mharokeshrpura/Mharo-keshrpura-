@@ -112,7 +112,7 @@ async function verifyOTP() {
     message.innerText = 'पहले OTP मंगवाएँ और OTP लिखें।';
     return;
   }
-
+alert('Login UID: ' + (firebase.auth().currentUser?.uid || 'LOGIN NAHI HAI'));
   try {
     const result = await confirmationResult.confirm(otp);
 
