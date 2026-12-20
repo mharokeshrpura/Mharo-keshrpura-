@@ -139,7 +139,7 @@ async function saveEmployment() {
   const name = document.getElementById('jobName').value.trim();
   const mobile = document.getElementById('jobMobile').value.trim();
   const work = document.getElementById('jobWork').value.trim();
-
+alert('जानकारी जमा करने की प्रक्रिया शुरू हुई');
   if (!name || !mobile || !work) {
     alert('कृपया पूरी जानकारी भरें');
     return;
@@ -167,8 +167,5 @@ async function saveEmployment() {
   <input id="jobName" placeholder="अपना नाम">
   <input id="jobMobile" placeholder="मोबाइल नंबर">
   <input id="jobWork" placeholder="कौन सा काम चाहिए?">
-  <button onclick="alert('बटन काम कर रहा है'); saveEmployment()">जानकारी जमा करें</button>
-  <button onclick="document.getElementById('employmentPage').style.display='none';document.getElementById('homePage').style.display='block';">वापस जाएँ</button>
- </div>
-   </body>
-</html>
+  <button onclick="saveEmployment()">जानकारी जमा करें</button>
+  <button onclick="document.getElementById('employmentPage').style.display='none';document.getElementById('homePage').style.display='block';">वापस जाएँ</bu
