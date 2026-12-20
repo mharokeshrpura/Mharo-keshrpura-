@@ -95,6 +95,7 @@ async function sendOTP() {
 
   } catch (error) {
     message.innerText = 'समस्या: ' + error.message;
+
     if (recaptchaVerifier) {
       recaptchaVerifier.clear();
       recaptchaVerifier = null;
@@ -157,9 +158,7 @@ async function saveEmployment() {
   } catch (error) {
     alert('समस्या: ' + error.message);
   }
-}
-  
-  
+
   
 }
 </script>
