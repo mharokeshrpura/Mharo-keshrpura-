@@ -147,7 +147,14 @@ async function saveEmployment() {
   }alert('जानकारी मिल गई, अब सेव करेंगे');
 
   try {
-    
+   await db.collection('employment').add({
+  name: name,
+  mobile: mobile,
+  work: work,
+  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+});
+
+alert('रोजगार की जानकारी सेव हो गई!'); 
 
     await db.collection('employment').add({
       name: name,
