@@ -101,16 +101,18 @@ document.getElementById('homePage').style.display='block';
  }catch(error){
   document.getElementById('message').innerText='OTP गलत है या सत्यापन नहीं हुआ।';
  }
-}function openEmployment(){
-  document.getElementById('homePage').style.display='none';
-  document.getElementById('employmentPage').style.display='block';
-async function saveEmployment(){
 
-  let name = document.getElementById('jobName').value;
-  let mobile = document.getElementById('jobMobile').value;
-  let work = document.getElementById('jobWork').value;
+function openEmployment() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('employmentPage').style.display = 'block';
+}
 
-  if(!name || !mobile || !work){
+async function saveEmployment() {
+  const name = document.getElementById('jobName').value.trim();
+  const mobile = document.getElementById('jobMobile').value.trim();
+  const work = document.getElementById('jobWork').value.trim();
+
+  if (!name || !mobile || !work) {
     alert('कृपया पूरी जानकारी भरें');
     return;
   }
@@ -124,26 +126,11 @@ async function saveEmployment(){
     });
 
     alert('रोजगार की जानकारी सेव हो गई!');
-
-  } catch(error) {
+  } catch (error) {
     alert('समस्या: ' + error.message);
   }
 }
-  }
-}
-  let name = document.getElementById('jobName').value;
-let mobile = document.getElementById('jobMobile').value;
-let work = document.getElementById('jobWork').value;
-
-if(!name || !mobile || !work){
-  alert('कृपया पूरी जानकारी भरें');
-  return;
-}
-
   
-  }
-
-  alert('रोजगार की जानकारी प्राप्त हो गई!');
 }
 </script>
  <div id="employmentPage" class="card" style="display:none;">
