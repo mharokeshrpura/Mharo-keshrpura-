@@ -139,25 +139,28 @@ async function saveEmployment() {
   const name = document.getElementById('jobName').value.trim();
   const mobile = document.getElementById('jobMobile').value.trim();
   const work = document.getElementById('jobWork').value.trim();
-alert('जानकारी जमा करने की प्रक्रिया शुरू हुई');
+
   if (!name || !mobile || !work) {
     alert('कृपया पूरी जानकारी भरें');
     return;
   }
 
   try {
+    alert('Firebase में जानकारी भेजी जा रही है');
+
     await db.collection('employment').add({
       name: name,
       mobile: mobile,
       work: work,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }); alert('Firebase में जानकारी भेजी जा रही है');
+    });
 
     alert('रोजगार की जानकारी सेव हो गई!');
 
   } catch (error) {
     alert('समस्या: ' + error.message);
   }
+}
 
   
 }
