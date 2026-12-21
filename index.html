@@ -137,7 +137,7 @@ function openEmployment() {
 }
 
 async function saveEmployment() {
-  alert('बटन चल रहा है');
+  
 
   const name = document.getElementById('jobName').value.trim();
   const mobile = document.getElementById('jobMobile').value.trim();
@@ -148,12 +148,12 @@ async function saveEmployment() {
     return;
   }
 
-  alert('जानकारी मिल गई, अब सेव करेंगे');
+  
 
   try {
-alert('Firebase सेव शुरू');
-alert('Firestore शुरू: ' + (typeof db));
-    alert('UID: ' + (auth.currentUser ? auth.currentUser.uid : 'LOGIN NAHI HAI'));
+    
+
+    
     await db.collection('employment').add({
       name: name,
       mobile: mobile,
