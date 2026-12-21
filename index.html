@@ -175,7 +175,7 @@ async function loadEmployment() {
 
   try {
     const snapshot = await db.collection('employment').get();
-
+alert('कुल रिकॉर्ड: ' + snapshot.size);
     list.innerHTML = '';
 
     if (snapshot.empty) {
