@@ -168,6 +168,47 @@ alert('Firestore शुरू: ' + (typeof db));
 
   
 
+async function loadEmployment() {
+  const list = document.getElementById('employmentList');
+  list.innerHTML = 'जानकारी लोड हो रही है...';
+
+  try {
+    const snapshot = await db.collection('employment').get();
+
+    list.innerHTML = '';
+
+    if (snapshot.empty) {
+      list.innerHTML = 'अभी कोई रोजगार जानकारी उपलब्ध नहीं है।';
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+
+      const card = document.createElement('div');
+      card.style.border = '1px solid #168044';
+      card.style.padding = '12px';
+      card.style.marginTop = '10px';
+      card.style.borderRadius = '10px';
+
+      const name = document.createElement('h3');
+      name.textContent = data.name || '';
+
+      const work = document.createElement('p');
+      work.textContent = 'काम: ' + (data.work || '');
+
+      const mobile = document.createElement('p');
+      mobile.textContent = 'मोबाइल: ' + (data.mobile || '');
+
+      card.append(name, work, mobile);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent = 'समस्या: ' + error.message;
+  }
+}
+  
 </script>
  <div id="employmentPage" class="card" style="display:none;">
   <h2>रोजगार जानकारी</h2>
