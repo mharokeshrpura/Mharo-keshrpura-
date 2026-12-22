@@ -136,8 +136,11 @@ function openEmployment() {
   loadEmployment();
 }
 
+let employmentSaving = false;
+
 async function saveEmployment() {
-  
+
+  if (employmentSaving) return;
 
   const name = document.getElementById('jobName').value.trim();
   const mobile = document.getElementById('jobMobile').value.trim();
@@ -148,12 +151,15 @@ async function saveEmployment() {
     return;
   }
 
-  
+  employmentSaving = true;
+
+  const btn = document.querySelector(
+    '#employmentPage button[onclick="saveEmployment()"]'
+  );
+
+  if (btn) btn.disabled = true;
 
   try {
-    
-
-    
     await db.collection('employment').add({
       name: name,
       mobile: mobile,
@@ -162,10 +168,20 @@ async function saveEmployment() {
     });
 
     alert('रोजगार की जानकारी सेव हो गई!');
+
+    document.getElementById('jobName').value = '';
+    document.getElementById('jobMobile').value = '';
+    document.getElementById('jobWork').value = '';
+
   } catch (error) {
     alert('समस्या: ' + error.message);
+
+  } finally {
+    employmentSaving = false;
+    if (btn) btn.disabled = false;
   }
 }
+  
 
   
 
