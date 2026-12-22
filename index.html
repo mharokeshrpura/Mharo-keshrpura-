@@ -64,7 +64,7 @@ let confirmationResult = null;
 let recaptchaVerifier = null;
   
 async function sendOTP() {
-alert('sendOTP के अंदर आ गया');
+
   const name = document.getElementById('name').value.trim();
   const phone = document.getElementById('phone').value.trim();
   const message = document.getElementById('message');
@@ -76,7 +76,7 @@ alert('sendOTP के अंदर आ गया');
 
   try {
     message.innerText = 'OTP भेजा जा रहा है...';
-alert('sendOTP चल रहा है');
+
 console.log('Auth:', auth);
 console.log('Firebase:', firebase.apps.length);
     if (!recaptchaVerifier) {
