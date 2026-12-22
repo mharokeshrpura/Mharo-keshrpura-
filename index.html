@@ -131,6 +131,10 @@ async function verifyOTP() {
 }
 
 function openEmployment() {
+function openBuySell() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('buySellPage').style.display = 'block';
+}
   document.getElementById('homePage').style.display = 'none';
   document.getElementById('employmentPage').style.display = 'block';
   loadEmployment();
@@ -232,5 +236,23 @@ async function loadEmployment() {
   <input id="jobMobile" placeholder="मोबाइल नंबर">
   <input id="jobWork" placeholder="कौन सा काम चाहिए?">
   <button onclick="saveEmployment()">जानकारी जमा करें</button>
-  <div id="employmentList"></div>
+  <div id="employmentList"></div> 
+<div id="buySellPage" class="card" style="display:none;">
+  <h2>खरीद-बिक्री</h2>
+
+  <input id="itemName" placeholder="सामान का नाम">
+  <input id="itemPrice" placeholder="कीमत">
+  <input id="sellerName" placeholder="बेचने वाले का नाम">
+  <input id="sellerMobile" placeholder="मोबाइल नंबर">
+
+  <label>सामान की फोटो</label>
+  <input id="itemPhoto" type="file" accept="image/*">
+
+  <button onclick="saveBuySell()">सामान जमा करें</button>
+
+  <button onclick="document.getElementById('buySellPage').style.display='none';document.getElementById('homePage').style.display='block';">
+    वापस जाएं
+  </button>
+</div>
+   
    <button onclick="document.getElementById('employmentPage').style.display='none';document.getElementById('homePage').style.display='block';">वापस जाएँ</bu
