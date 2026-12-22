@@ -130,17 +130,22 @@ async function verifyOTP() {
   }
 }
 
+
 function openEmployment() {
-function openBuySell() {
-  document.getElementById('homePage').style.display = 'none';
-  document.getElementById('buySellPage').style.display = 'block';
-}
   document.getElementById('homePage').style.display = 'none';
   document.getElementById('employmentPage').style.display = 'block';
   loadEmployment();
 }
 
+function openBuySell() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('buySellPage').style.display = 'block';
+}
+
 let employmentSaving = false;
+
+async function saveEmployment() {
+  
 
 async function saveEmployment() {
 
