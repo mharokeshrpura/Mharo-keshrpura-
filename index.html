@@ -228,6 +228,32 @@ async function loadEmployment() {
     list.textContent = 'समस्या: ' + error.message;
   }
 }
+ 
+async function saveBuySell() {
+  const name = document.getElementById('itemName').value.trim();
+  const price = document.getElementById('itemPrice').value.trim();
+  const seller = document.getElementById('sellerName').value.trim();
+  const mobile = document.getElementById('sellerMobile').value.trim();
+
+  if (!name || !price || !seller || !mobile) {
+    alert('कृपया पूरी जानकारी भरें');
+    return;
+  }
+
+  try {
+    await db.collection('buySell').add({
+      itemName: name,
+      price: price,
+      seller: seller,
+      mobile: mobile,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert('सामान की जानकारी सफलतापूर्वक जमा हो गई!');
+  } catch (error) {
+    alert('समस्या: ' + error.message);
+  }
+}
   
 </script>
  <div id="employmentPage" class="card" style="display:none;">
