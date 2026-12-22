@@ -24,7 +24,7 @@ button{background:#168044;color:white;border:0;font-weight:bold}
 <input id="name" placeholder="अपना पूरा नाम लिखें">
 <input id="phone" type="tel" placeholder="मोबाइल नंबर (10 अंक)">
 
-<button type="button" id="sendBtn" onclick="sendOTP()">OTP भेजें</button>
+<button type="button" onclick="sendOTP()">OTP भेजें</button>
 
 <div id="otpSection">
 <input id="otp" type="number" placeholder="OTP लिखें">
@@ -62,7 +62,9 @@ const db = firebase.firestore();
 
 let confirmationResult = null;
 let recaptchaVerifier = null;
-
+window.sendOTP = async function() {
+  alert('अब OTP फंक्शन चला');
+};
 async function sendOTP() {
 alert('sendOTP के अंदर आ गया');
   const name = document.getElementById('name').value.trim();
