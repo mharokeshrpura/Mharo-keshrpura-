@@ -77,6 +77,8 @@ async function sendOTP() {
   try {
     message.innerText = 'OTP भेजा जा रहा है...';
 alert('sendOTP चल रहा है');
+console.log('Auth:', auth);
+console.log('Firebase:', firebase.apps.length);
     if (!recaptchaVerifier) {
       recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
         'recaptcha-container',
