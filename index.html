@@ -242,7 +242,7 @@ alert('BuySell function मिल गया');
   const price = document.getElementById('itemPrice').value.trim();
   const seller = document.getElementById('sellerName').value.trim();
   const mobile = document.getElementById('sellerMobile').value.trim();
-  const photoFile = document.getElementById('itemPhoto').files[0];
+  
 
   if (!name || !price || !seller || !mobile) {
     alert('कृपया पूरी जानकारी भरें');
@@ -250,12 +250,7 @@ alert('BuySell function मिल गया');
   }
 
   try {
-    let photoURL = '';
-
-    if (photoFile) {
-      const filePath = 'buySell/' + Date.now() + '_' + photoFile.name;
-      const upload = await storage.ref().child(filePath).put(photoFile);
-      photoURL = await upload.ref.getDownloadURL();
+    
     }
 
     await db.collection('buySell').add({
