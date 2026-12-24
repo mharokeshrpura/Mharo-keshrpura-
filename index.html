@@ -24,7 +24,306 @@ button{background:#168044;color:white;border:0;font-weight:bold}
 <input id="name" placeholder="अपना पूरा नाम लिखें">
 <input id="phone" type="tel" placeholder="मोबाइल नंबर (10 अंक)">
 <div id="recaptcha-container"></div>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>म्हारो केशरपुरा</title>
+<style>
+body{font-family:Arial;background:#f2f5f2;margin:0;padding:20px}
+.card{max-width:400px;margin:35px auto;background:white;padding:22px;border-radius:15px;box-shadow:0 2px 12px #ccc}
+h2{text-align:center;color:#176b3a}
+p{text-align:center;color:#555}
+input,button{width:100%;padding:13px;margin:9px 0;box-sizing:border-box;border-radius:8px;font-size:16px}
+input{border:1px solid #bbb}
+button{background:#168044;color:white;border:0;font-weight:bold}
+#message{color:#176b3a;text-align:center}
+#otpSection{display:none}
+</style>
+</head>
+<body>
+<div class="card" id="loginCard">
+<h2>म्हारो केशरपुरा</h2>
+<p>अपने गांव में आपका स्वागत है</p>
+
+<input id="name" placeholder="अपना पूरा नाम लिखें">
+<input id="phone" type="tel" placeholder="मोबाइल नंबर (10 अंक)">
+<div id="recaptcha-container"></div>
 <button type="button" onclick="sendOTP()">OTP भेजें</button>
+
+<div id="otpSection">
+<input id="otp" type="number" placeholder="OTP लिखें">
+<button onclick="verifyOTP()">OTP सत्यापित करें</button>
+</div>
+
+<p id="message"></p>
+</div>
+<div id="homePage" class="card" style="display:none;">
+  <h2>म्हारो केशरपुरा</h2>
+  <p>अपने गांव की जानकारी, अपने गांव के लोगों के लिए</p>
+
+  <button type="button" onclick="openEmployment()">रोजगार की जानकारी</button>
+  <button type="button" onclick="openBuySell()">खरीद-बिक्री</button>
+  <button>गांव की सूचना</button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>  
+const firebaseConfig = {
+  apiKey: "AIzaSyAZFV2UAyAjtZWoVb-J7DQNmGPekJY5viI",
+  authDomain: "mharo-kesharpura.firebaseapp.com",
+  projectId: "mharo-kesharpura",
+  storageBucket: "mharo-kesharpura.firebasestorage.app",
+  messagingSenderId: "338340905628",
+  appId: "1:338340905628:web:bfad021feca1435e04e359"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const storage = firebase.storage();
+let confirmationResult = null;
+let recaptchaVerifier = null;
+  
+async function sendOTP() {
+alert('OTP बटन काम कर रहा है');
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const message = document.getElementById('message');
+
+  if (!name || !/^[0-9]{10}$/.test(phone)) {
+    message.innerText = 'सही नाम और 10 अंकों का मोबाइल नंबर लिखें।';
+    return;
+  }
+
+  try {
+    message.innerText = 'OTP भेजा जा रहा है...';
+
+console.log('Auth:', auth);
+console.log('Firebase:', firebase.apps.length);
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+        'recaptcha-container',
+        { size: 'normal' }
+      );
+      await recaptchaVerifier.render();
+    }
+
+    confirmationResult = await auth.signInWithPhoneNumber(
+      '+91' + phone,
+      recaptchaVerifier
+    );
+
+    document.getElementById('otpSection').style.display = 'block';
+    message.innerText = 'OTP भेज दिया गया है।';
+
+  } catch (error) {
+    message.innerText = 'समस्या: ' + error.message;
+
+    if (recaptchaVerifier) {
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+  }
+}
+
+async function verifyOTP() {
+  const otp = document.getElementById('otp').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const message = document.getElementById('message');
+
+  if (!otp || !confirmationResult) {
+    message.innerText = 'पहले OTP मंगवाएँ और OTP लिखें।';
+    return;
+  }
+
+  try {
+    const result = await confirmationResult.confirm(otp);
+
+    await result.user.updateProfile({
+      displayName: name
+    });
+
+    message.innerText = 'सफलतापूर्वक लॉगिन हो गया!';
+
+    document.getElementById('loginCard').style.display = 'none';
+    document.getElementById('homePage').style.display = 'block';
+
+  } catch (error) {
+    message.innerText = 'समस्या: ' + error.message;
+  }
+}
+
+
+function openEmployment() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('employmentPage').style.display = 'block';
+  loadEmployment();
+}
+
+function openBuySell() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('buySellPage').style.display = 'block';
+}
+
+let employmentSaving = false;
+
+
+  
+
+async function saveEmployment() {
+
+  if (employmentSaving) return;
+
+  const name = document.getElementById('jobName').value.trim();
+  const mobile = document.getElementById('jobMobile').value.trim();
+  const work = document.getElementById('jobWork').value.trim();
+
+  if (!name || !mobile || !work) {
+    alert('कृपया पूरी जानकारी भरें');
+    return;
+  }
+
+  employmentSaving = true;
+
+  const btn = document.querySelector(
+    '#employmentPage button[onclick="saveEmployment()"]'
+  );
+
+  if (btn) btn.disabled = true;
+
+  try {
+    await db.collection('employment').add({
+      name: name,
+      mobile: mobile,
+      work: work,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert('रोजगार की जानकारी सेव हो गई!');
+
+    document.getElementById('jobName').value = '';
+    document.getElementById('jobMobile').value = '';
+    document.getElementById('jobWork').value = '';
+
+  } catch (error) {
+    alert('समस्या: ' + error.message);
+
+  } finally {
+    employmentSaving = false;
+    if (btn) btn.disabled = false;
+  }
+}
+  
+
+  
+
+async function loadEmployment() {
+  const list = document.getElementById('employmentList');
+  list.innerHTML = 'जानकारी लोड हो रही है...';
+
+  try {
+    const snapshot = await db.collection('employment').get();
+    list.innerHTML = '';
+
+    if (snapshot.empty) {
+      list.innerHTML = 'अभी कोई रोजगार जानकारी उपलब्ध नहीं है।';
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+
+      const card = document.createElement('div');
+      card.style.border = '1px solid #168044';
+      card.style.padding = '12px';
+      card.style.marginTop = '10px';
+      card.style.borderRadius = '10px';
+
+      const name = document.createElement('h3');
+      name.textContent = data.name || '';
+
+      const work = document.createElement('p');
+      work.textContent = 'काम: ' + (data.work || '');
+
+      const mobile = document.createElement('p');
+      mobile.textContent = 'मोबाइल: ' + (data.mobile || '');
+
+      card.append(name, work, mobile);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent = 'समस्या: ' + error.message;
+  }
+}
+ 
+async function saveBuySell() {
+alert('BuySell function मिल गया');
+  const name = document.getElementById('itemName').value.trim();
+  const price = document.getElementById('itemPrice').value.trim();
+  const seller = document.getElementById('sellerName').value.trim();
+  const mobile = document.getElementById('sellerMobile').value.trim();
+  
+
+  if (!name || !price || !seller || !mobile) {
+    alert('कृपया पूरी जानकारी भरें');
+    return;
+  }
+
+  try {
+    
+    }
+
+    await db.collection('buySell').add({
+      itemName: name,
+      price: price,
+      seller: seller,
+      mobile: mobile,
+      photoURL: photoURL,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert('सामान की जानकारी सफलतापूर्वक जमा हो गई!');
+
+  } catch (error) {
+    alert('समस्या: ' + error.message);
+  }
+}
+  
+  
+</script>
+ <div id="employmentPage" class="card" style="display:none;">
+  <h2>रोजगार जानकारी</h2>
+  <input id="jobName" placeholder="अपना नाम">
+  <input id="jobMobile" placeholder="मोबाइल नंबर">
+  <input id="jobWork" placeholder="कौन सा काम चाहिए?">
+  <button onclick="saveEmployment()">जानकारी जमा करें</button>
+  <div id="employmentList"></div> 
+ </div>
+   <div id="buySellPage" class="card" style="display:none;">
+  <h2>खरीद-बिक्री</h2>
+
+  <input id="itemName" placeholder="सामान का नाम">
+  <input id="itemPrice" placeholder="कीमत">
+  <input id="sellerName" placeholder="बेचने वाले का नाम">
+  <input id="sellerMobile" placeholder="मोबाइल नंबर">
+
+  <label>सामान की फोटो</label>
+  <input id="itemPhoto" type="file" accept="image/*">
+
+  <button onclick="saveBuySell()">सामान जमा करें</button>
+
+  <button onclick="document.getElementById('buySellPage').style.display='none';document.getElementById('homePage').style.display='block';">
+    वापस जाएं
+  </button>
+</div>
+   
+   <button onclick="document.getElementById('employmentPage').style.display='none';document.getElementById('homePage').style.display='block';">वापस जाएँ</bu
 
 <div id="otpSection">
 <input id="otp" type="number" placeholder="OTP लिखें">
