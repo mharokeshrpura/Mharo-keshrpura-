@@ -45,7 +45,7 @@ button{background:#168044;color:white;border:0;font-weight:bold}
 <input id="name" placeholder="अपना पूरा नाम लिखें">
 <input id="phone" type="tel" placeholder="मोबाइल नंबर (10 अंक)">
 <div id="recaptcha-container"></div>
-<button type="button" onclick="sendOTP()">OTP भेजें</button>
+<button type="button" onclick="alert('TEST OK'); sendOTP()">OTP भेजें</button>
 
 <div id="otpSection">
 <input id="otp" type="number" placeholder="OTP लिखें">
@@ -258,7 +258,7 @@ async function loadEmployment() {
 }
  
 async function saveBuySell() {
-alert('BuySell function मिल गया');
+alert('BuySell function मिल गया
   const name = document.getElementById('itemName').value.trim();
   const price = document.getElementById('itemPrice').value.trim();
   const seller = document.getElementById('sellerName').value.trim();
