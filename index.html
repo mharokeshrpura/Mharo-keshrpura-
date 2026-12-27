@@ -383,7 +383,16 @@ function closeEmployment() {
   document.getElementById('employmentPage').style.display = 'none';
   document.getElementById('homePage').style.display = 'block';
 }
+function openBuySell() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('buySellPage').style.display = 'block';
+  loadBuySell();
+}
 
+function closeBuySell() {
+  document.getElementById('buySellPage').style.display = 'none';
+  document.getElementById('homePage').style.display = 'block';
+}
 async function saveEmployment() {
 
   const name = document.getElementById('jobName').value.trim();
