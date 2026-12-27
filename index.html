@@ -96,7 +96,47 @@ OTP सत्यापित करें
 
 </div>
 
+
 <div class="card" id="homePage">
+
+<h2>म्हारो केशरपुरा 🌿</h2>
+<p>अपने गांव की जानकारी, अपने गांव के लोगों के लिए</p>
+
+<h3>आपका स्वागत है!</h3>
+<p id="welcome"></p>
+
+<button onclick="openEmployment()">
+रोजगार की जानकारी
+</button>
+
+<button onclick="logout()">लॉगआउट</button>
+
+</div>
+
+<div class="card" id="employmentPage" style="display:none;">
+
+<h2>गांव का रोजगार 🌿</h2>
+
+<p>काम चाहिए या काम करने वाले की जरूरत है?</p>
+
+<input id="jobName" placeholder="अपना नाम">
+
+<input id="jobMobile" type="tel" placeholder="मोबाइल नंबर">
+
+<input id="jobWork" placeholder="कौन सा काम चाहिए या कर सकते हैं?">
+
+<button onclick="saveEmployment()">
+जानकारी जमा करें
+</button>
+
+<h3>गांव के रोजगार की जानकारी</h3>
+
+<div id="employmentList">जानकारी लोड हो रही है...</div>
+
+<button onclick="closeEmployment()">वापस जाएँ</button>
+
+</div>
+  
 
 <h2>म्हारो केशरपुरा 🌿</h2>
 
