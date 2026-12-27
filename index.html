@@ -430,7 +430,98 @@ async function saveEmployment() {
     alert('समस्या: ' + error.message);
   }
 }
+async function saveBuySell() {
+  const name = document.getElementById('itemName').value.trim();
+  const price = document.getElementById('itemPrice').value.trim();
+  const seller = document.getElementById('sellerName').value.trim();
+  const mobile = document.getElementById('sellerMobile').value.trim();
+  const photoFile = document.getElementById('itemPhoto').files[0];
 
+  if (!name || !price || !seller || !/^[0-9]{10}$/.test(mobile) || !photoFile) {
+    alert('सामान का नाम, कीमत, नाम, सही मोबाइल और फोटो भरें।');
+    return;
+  }
+
+  if (!auth.currentUser) {
+    alert('पहले लॉगिन करें।');
+    return;
+  }
+
+  try {
+    const photoRef = storage.ref('buySell/' + Date.now() + '_' + photoFile.name);
+    await photoRef.put(photoFile);
+    const photoURL = await photoRef.getDownloadURL();
+
+    await db.collection('buySell').add({
+      name: name,
+      price: Number(price),
+      seller: seller,
+      mobile: mobile,
+      photoURL: photoURL,
+      uid: auth.currentUser.uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert('सामान सफलतापूर्वक जमा हो गया!');
+    document.getElementById('itemName').value = '';
+    document.getElementById('itemPrice').value = '';
+    document.getElementById('itemPhoto').value = '';
+    loadBuySell();
+
+  } catch (error) {
+    alert('समस्या: ' + error.message);
+  }
+}
+
+async function loadBuySell() {
+  const list = document.getElementById('buySellList');
+  list.innerHTML = 'जानकारी लोड हो रही है...';
+
+  try {
+    const snapshot = await db.collection('buySell')
+      .orderBy('createdAt', 'desc').get();
+
+    list.innerHTML = '';
+
+    if (snapshot.empty) {
+      list.innerHTML = 'अभी कोई सामान उपलब्ध नहीं है।';
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      const card = document.createElement('div');
+      card.style.border = '1px solid #168044';
+      card.style.padding = '12px';
+      card.style.margin = '10px 0';
+      card.style.borderRadius = '10px';
+
+      const title = document.createElement('h3');
+      title.textContent = data.name || '';
+
+      const price = document.createElement('p');
+      price.textContent = 'कीमत: ₹' + (data.price || '');
+
+      const seller = document.createElement('p');
+      seller.textContent = 'बेचने वाले: ' + (data.seller || '');
+
+      const photo = document.createElement('img');
+      photo.src = data.photoURL;
+      photo.style.width = '100%';
+      photo.style.borderRadius = '8px';
+
+      const call = document.createElement('a');
+      call.textContent = '📞 कॉल करें';
+      call.href = 'tel:' + (data.mobile || '');
+
+      card.append(title, price, seller, photo, call);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent = 'समस्या: ' + error.message;
+  }
+}
 async function loadEmployment() {
 
   const list = document.getElementById('employmentList');
