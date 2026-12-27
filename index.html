@@ -166,8 +166,7 @@ OTP सत्यापित करें
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 // FIREBASE CONFIGURATION
 
 const firebaseConfig = {
@@ -183,7 +182,9 @@ firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
-let confirmationResult = null;
+const storage = firebase.storage();
+  
+  let confirmationResult = null;
 let recaptchaVerifier = null;
 
 
