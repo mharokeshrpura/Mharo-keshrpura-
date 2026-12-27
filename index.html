@@ -138,7 +138,26 @@ OTP सत्यापित करें
 <button onclick="closeEmployment()">वापस जाएँ</button>
 
 </div>
-  
+ <div class="card" id="buySellPage" style="display:none;">
+
+<h2>गांव की खरीद-बिक्री 🛒</h2>
+<p>गांव में सामान खरीदें और बेचें।</p>
+
+<input id="itemName" placeholder="सामान का नाम">
+<input id="itemPrice" type="number" placeholder="कीमत रुपये में">
+<input id="sellerName" placeholder="आपका नाम">
+<input id="sellerMobile" type="tel" placeholder="मोबाइल नंबर">
+
+<input id="itemPhoto" type="file" accept="image/*">
+
+<button onclick="saveBuySell()">सामान जमा करें</button>
+
+<h3>बिक्री के लिए उपलब्ध सामान</h3>
+<div id="buySellList">जानकारी लोड हो रही है...</div>
+
+<button onclick="closeBuySell()">वापस जाएँ</button>
+
+ </div> 
 
 
 
