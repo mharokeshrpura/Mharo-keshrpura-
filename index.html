@@ -438,7 +438,17 @@ async function loadEmployment() {
       const mobile = document.createElement('p');
       mobile.textContent = 'मोबाइल: ' + (data.mobile || '');
 
-      card.append(title, work, mobile);
+      const callBtn = document.createElement('a');
+callBtn.textContent = '📞 कॉल करें';
+callBtn.href = 'tel:' + (data.mobile || '');
+callBtn.style.display = 'inline-block';
+callBtn.style.background = '#168044';
+callBtn.style.color = 'white';
+callBtn.style.padding = '10px 18px';
+callBtn.style.borderRadius = '8px';
+callBtn.style.textDecoration = 'none';
+
+card.append(title, work, mobile, callBtn);
       list.appendChild(card);
 
     });
