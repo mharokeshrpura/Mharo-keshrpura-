@@ -349,6 +349,113 @@ async function logout() {
 
 }
 
+function openEmployment() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('employmentPage').style.display = 'block';
+
+  const user = auth.currentUser;
+
+  if (user) {
+    document.getElementById('jobName').value =
+      user.displayName || '';
+
+    document.getElementById('jobMobile').value =
+      user.phoneNumber ? user.phoneNumber.replace('+91', '') : '';
+  }
+
+  loadEmployment();
+}
+
+function closeEmployment() {
+  document.getElementById('employmentPage').style.display = 'none';
+  document.getElementById('homePage').style.display = 'block';
+}
+
+async function saveEmployment() {
+
+  const name = document.getElementById('jobName').value.trim();
+  const mobile = document.getElementById('jobMobile').value.trim();
+  const work = document.getElementById('jobWork').value.trim();
+
+  if (!name || !/^[0-9]{10}$/.test(mobile) || !work) {
+    alert('सही नाम, 10 अंकों का मोबाइल और काम की जानकारी भरें।');
+    return;
+  }
+
+  if (!auth.currentUser) {
+    alert('पहले लॉगिन करें।');
+    return;
+  }
+
+  try {
+
+    await db.collection('employment').add({
+      name: name,
+      mobile: mobile,
+      work: work,
+      uid: auth.currentUser.uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert('रोजगार की जानकारी जमा हो गई!');
+
+    document.getElementById('jobWork').value = '';
+
+    loadEmployment();
+
+  } catch (error) {
+    alert('समस्या: ' + error.message);
+  }
+}
+
+async function loadEmployment() {
+
+  const list = document.getElementById('employmentList');
+
+  list.innerHTML = 'जानकारी लोड हो रही है...';
+
+  try {
+
+    const snapshot = await db.collection('employment')
+      .orderBy('createdAt', 'desc')
+      .get();
+
+    list.innerHTML = '';
+
+    if (snapshot.empty) {
+      list.innerHTML = 'अभी कोई रोजगार जानकारी नहीं है।';
+      return;
+    }
+
+    snapshot.forEach(doc => {
+
+      const data = doc.data();
+
+      const card = document.createElement('div');
+      card.style.border = '1px solid #168044';
+      card.style.padding = '12px';
+      card.style.margin = '10px 0';
+      card.style.borderRadius = '10px';
+
+      const title = document.createElement('h3');
+      title.textContent = data.name || '';
+
+      const work = document.createElement('p');
+      work.textContent = 'काम: ' + (data.work || '');
+
+      const mobile = document.createElement('p');
+      mobile.textContent = 'मोबाइल: ' + (data.mobile || '');
+
+      card.append(title, work, mobile);
+      list.appendChild(card);
+
+    });
+
+  } catch (error) {
+    list.textContent = 'समस्या: ' + error.message;
+  }
+}
+  
 </script>
 
 </body>
