@@ -138,14 +138,23 @@ footer{text-align:center;color:#66736a;font-size:12px;padding:16px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script>
 // FIREBASE CONFIGURATION
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyAZFV2UAyAjtZWoVb-JDQNmGPekJY5viI",
-  authDomain: "mharo-kesharpura.firebaseapp.com",
-projectId: "mharo-kesharpura",
-  storageBucket: "mharo-kesharpura.firebasestorage.app",
+  apiKey: "AIzaSyAZFV2UAyAjtZWoVb-J7DQNmGPekJY5viI",
+  authDomain: "mharo-keshrpura.firebaseapp.com",
+  projectId: "mharo-keshrpura",
+  storageBucket: "mharo-keshrpura.firebasestorage.app",
   messagingSenderId: "338340905628",
   appId: "1:338340905628:web:bfad021feca1435e04e359"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
 
 // एडमिन वही फोन नंबर है जिससे आप लॉगिन करते हैं:
 const ADMIN_PHONE = "+91XXXXXXXXXX";
