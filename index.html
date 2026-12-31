@@ -277,18 +277,46 @@ async function saveEmployment() {
     alert("रोजगार की जानकारी जमा हो गई!"); $("jobWork").value=""; loadEmployment();
   } catch(e) { alert("समस्या: "+e.message); }
 }
+
 async function saveBuySell() {
-  const name=$("itemName").value.trim(), price=Number($("itemPrice").value), seller=$("sellerName").value.trim(), mobile=$("sellerMobile").value.trim(), file=$("itemPhoto").files[0];
-  if(!name || !Number.isFinite(price) || price<=0 || !seller || !digits10(mobile) || !file) { alert("सामान का नाम, सही कीमत, नाम, 10 अंकों का मोबाइल और फोटो भरें।"); return; }
-  if(!file.type.startsWith("image/") || file.size>5*1024*1024) { alert("केवल फोटो चुनें और फोटो 5 MB से छोटी रखें।"); return; }
-  const btn=$("saveBuySellBtn"); btn.disabled=true; btn.textContent="फोटो अपलोड हो रही है...";
+  const name = $("itemName").value.trim();
+  const price = Number($("itemPrice").value);
+  const seller = $("sellerName").value.trim();
+  const mobile = $("sellerMobile").value.trim();
+
+  if (!name || !price || price <= 0 || !seller || !digits10(mobile)) {
+    alert("सामान का नाम, सही कीमत, नाम और 10 अंकों का मोबाइल भरें।");
+    return;
+  }
+
+  const btn = $("saveBuySellBtn");
+  btn.disabled = true;
+  btn.textContent = "जानकारी सेव हो रही है...";
+
   try {
-    const path="buySell/"+auth.currentUser.uid+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-    const ref=storage.ref(path); await ref.put(file); const photoURL=await ref.getDownloadURL();
-    await db.collection("buySell").add({name,price,seller,mobile,photoURL,storagePath:path,uid:auth.currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-    alert("सामान सफलतापूर्वक जमा हो गया!"); $("itemName").value=""; $("itemPrice").value=""; $("itemPhoto").value=""; loadBuySell();
-  } catch(e) { alert("समस्या: "+e.message); }
-  finally { btn.disabled=false; btn.textContent="सामान जमा करें"; }
+    await db.collection("buySell").add({
+      name: name,
+      price: price,
+      seller: seller,
+      mobile: mobile,
+      uid: auth.currentUser.uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert("सामान सफलतापूर्वक जमा हो गया!");
+    $("itemName").value = "";
+    $("itemPrice").value = "";
+    $("sellerName").value = "";
+    $("sellerMobile").value = "";
+
+    loadBuySell();
+
+  } catch (e) {
+    alert("समस्या: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "सामान जमा करें";
+  }
 }
 async function loadBuySell() {
   const list=$("buySellList"); list.textContent="जानकारी लोड हो रही है...";
